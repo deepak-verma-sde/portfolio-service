@@ -10,6 +10,8 @@ pipeline {
 
         APP_PORT = '8091'
         HOST_PORT = '8091'
+        
+        CORS_ALLOWED_ORIGINS = 'http://localhost:3000,http://localhost:8090,http://localhost:8081,http://192.168.31.184,https://yourdomain.com'
     }
 
     options {
@@ -91,6 +93,7 @@ pipeline {
 			                    --restart unless-stopped \
 			                    --network "$DOCKER_NETWORK" \
 			                    -p "$HOST_PORT:$APP_PORT" \
+			                    -e CORS_ALLOWED_ORIGINS="$CORS_ALLOWED_ORIGINS" \
 			                    -e KAFKA_BOOTSTRAP_SERVERS="kafka:29092" \
 			                    "$DOCKER_IMAGE"
 			            '''
