@@ -11,7 +11,7 @@ pipeline {
         APP_PORT = '8091'
         HOST_PORT = '8091'
         
-        CORS_ALLOWED_ORIGINS = 'http://3.88.25.184:8090,http://localhost:8081,http://192.168.31.184,https://yourdomain.com'
+        CORS_ALLOWED_ORIGINS = 'https://yourdomain.com'
     }
 
     options {
